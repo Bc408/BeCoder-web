@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { product } from '../content/product';
 import { heroScreenshot, smallScreenshotMedia, smallScreenshotSizes } from '../content/screenshots';
 
 interface Props {
@@ -8,8 +9,8 @@ interface Props {
 }
 
 const {
-  title = 'BeCoder',
-  description = '面向竞赛编程的自包含 C/C++ 编辑器。',
+  title = product.title,
+  description = product.description,
 } = Astro.props;
 
 const base = import.meta.env.BASE_URL;
@@ -29,7 +30,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
     <link rel="canonical" href={canonicalUrl} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="zh_CN" />
-    <meta property="og:site_name" content="BeCoder" />
+    <meta property="og:site_name" content={product.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
@@ -43,7 +44,6 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
       imagesrcset={heroScreenshot.imageWebpSrcset} imagesizes={heroScreenshot.imageSizes} fetchpriority="high"
     />
     <title>{title}</title>
-    <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
   <body>
     <slot />

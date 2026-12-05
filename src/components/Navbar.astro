@@ -7,10 +7,40 @@ const base = import.meta.env.BASE_URL;
 
 <header class="site-header">
   <nav class="page-shell nav" aria-label="主导航">
-    <a class="brand" href={base} aria-label="BeCoder 首页"><img src={`${base}brand/becoder-colored.svg`} alt="" width="28" height="28" /><span>BeCoder</span><small>C/C++ COMPETITIVE PROGRAMMING FOCUSED</small></a>
+    <a class="brand" href={base} aria-label="BeCoder 首页">
+      <img src={`${base}brand/becoder-colored.svg`} alt="" width="28" height="28" />
+      <span>BeCoder</span>
+    </a>
+
     <div class="nav-links">
-      {navigation.map((item) => <a href={item.href} target={item.external ? '_blank' : undefined} rel={item.external ? 'noreferrer' : undefined}>{item.label}</a>)}
+      {navigation.map(({ label, href }) => <a href={href}>{label}</a>)}
     </div>
+
+    <details class="mobile-nav">
+      <summary>菜单</summary>
+      <div class="mobile-nav-links">
+        {navigation.map(({ label, href }) => <a href={href}>{label}</a>)}
+      </div>
+    </details>
     <DownloadLink class="nav-download" label="下载" />
   </nav>
 </header>
+
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>('.mobile-nav');
+  const summary = menu?.querySelector('summary');
+
+  if (menu && summary) {
+    menu.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !menu.open) return;
+      menu.open = false;
+      summary.focus();
+    });
+
+    menu.addEventListener('click', (event) => {
+      if (!(event.target instanceof Element) || !event.target.closest('a[href^="#"]')) return;
+      menu.open = false;
+      summary.focus({ preventScroll: true });
+    });
+  }
+</script>

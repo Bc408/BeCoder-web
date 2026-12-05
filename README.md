@@ -17,7 +17,7 @@ BeCoder 是面向 Windows OI、ICPC 与 C/C++ 学习场景的自包含编辑器�
 - Tailwind CSS
 - GitHub Pages 与 GitHub Actions
 
-页面尽量使用 Astro 和 CSS 完成展示与动画，只有下载最新 Release 与滚动聚焦效果使用少量浏览器端脚本。
+页面尽量使用 Astro 和 CSS 完成展示与动画，下载入口和移动导航使用少量浏览器端脚本增强交互，并保留原生链接和菜单控件。
 
 ## 本地开发
 

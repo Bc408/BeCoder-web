@@ -3,6 +3,7 @@ const productDocs = `${repositoryUrl}/blob/v2.3.0`;
 
 export const product = {
   name: 'BeCoder',
+  title: 'BeCoder — Windows C/C++ 学习与竞赛编辑器',
   repositoryUrl,
   latestReleaseUrl: `${repositoryUrl}/releases/latest`,
   releaseHistoryUrl: `${repositoryUrl}/releases`,
@@ -13,5 +14,5 @@ export const product = {
   licenseUrl: `${productDocs}/LICENSE`,
   thirdPartyLicensesUrl: `${productDocs}/licenses/README.md`,
   platform: 'Windows x64',
-  description: '专注竞赛编程的 Windows C/C++ 编辑器。自包含，默认就绪。',
+  description: 'BeCoder 是为 Windows 准备的 C/C++ 学习与竞赛编辑器。安装即可运行，围绕同一份源码看题、测样例、主动提交并查看评测。',
 } as const;
