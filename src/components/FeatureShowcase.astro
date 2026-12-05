@@ -6,7 +6,7 @@ const toolchain = [
   ['GCC', '随 BeCoder 一起安装，负责编译 C/C++ 程序。'],
   ['clangd', '提供补全、跳转、函数签名和格式化。'],
   ['GCC 诊断', '在编辑器里指出当前代码的错误。'],
-  ['Runner', '管理编译、运行和输入输出，在 BC 面板显示结果。'],
+  ['Runner', '管理编译、运行和输入输出，在 BC 面板显示结果。原生 PowerShell 继续使用用户的系统环境。'],
 ] as const;
 ---
 
@@ -19,11 +19,14 @@ const toolchain = [
           从随附的 <code>helloCoder.cpp</code> 开始。打开示例，点击编辑器右上角的「运行」，就能在下方 BC 面板看到程序输出。
         </p>
       </div>
-      <ScreenshotFrame
-        {...screenshots.run}
-        imageSizes={featureScreenshotSizes}
-        caption="运行示例使用 p1001.cpp，BC 面板显示编译和程序输出。"
-      />
+      <div>
+        <ScreenshotFrame
+          {...screenshots.run}
+          imageSizes={featureScreenshotSizes}
+          caption="运行示例使用 p1001.cpp，BC 面板显示编译和程序输出。"
+        />
+        <a class="text-link full-run-screenshot" href={screenshots.run.imageSrc}>查看完整运行截图</a>
+      </div>
     </div>
 
     <dl id="philosophy" class="toolchain-list">
