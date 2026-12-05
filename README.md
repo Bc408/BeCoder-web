@@ -8,9 +8,7 @@ BeCoder 的官方静态产品网站。本仓库用于介绍产品定位、设计
 
 ## 产品边界
 
-BeCoder 是面向 Windows OI、ICPC 与 C/C++ 学习场景的自包含编辑器。官网只呈现已经由产品资料确认的能力：内置 GCC、内置 clangd、GCC Diagnostics、BeCoder Runner、Open VSX 与本地 VSIX。
-
-它不是通用 IDE，也不宣传 AI、Chat、Agent、MCP、Debug / GDB、SCM / Git UI、Remote Development、在线 OJ 或云编译等不属于 BeCoder 的产品能力。产品事实以根目录的 `BECODER_PHILOSOPHY.md`、`BeCoder_Project_Level_Feature_List.md` 与 `BeCoder_Code-OSS_comparison.md` 为准。
+BeCoder 是面向 Windows OI、ICPC 与 C/C++ 学习场景的自包含编辑器。以 2.3.0 为基线，官网介绍内置 C/C++ 工具链、OJ Connect、CPH、BeCoder NoteBook、可选的 Beacon，以及下载和使用文档。线上评测由接入的第三方 OJ 完成。
 
 ## 技术栈
 
@@ -67,7 +65,7 @@ public/
 
 下载、仓库与 Release 地址统一维护在 `src/content/product.ts`。下载按钮先查询 BeCoder-IDE 的最新 GitHub Release，并在请求失败时回退到该仓库的 `releases/latest` 页面；网站源码中不写死版本号或安装包文件名。
 
-新增或替换截图时，请优先使用真实 BeCoder 界面，并保持组件既有引用路径。涉及产品能力的文案修改前，应先核对根目录产品资料，避免根据 Code-OSS 或其他编辑器推断功能。
+新首页素材来源为 [BeCoder v2.3.0 的中文 README 截图](https://github.com/Bc408/BeCoder-IDE/tree/v2.3.0/resources/readme/zh-cn)。其中 `get-problem.png` 与 `cph.png` 展示洛谷 P1001 与同一份 `p1001.cpp`，另有 `run.png`、`notebook.png` 和 `beacon.png` 可用于后续区段。洛谷 P1001 线上评测截图由项目负责人提供，展示 BeCoder 2.3.0 中独立的一次实际提交，与题面及 CPH 图为同一道题。涉及产品能力的文案修改前请核对根目录产品资料。
 
 ## GitHub Pages 部署
 

@@ -41,11 +41,11 @@ For example:
 - BeCoder is an editor targeting Windows OI/ICPC and general C/C++ usage scenarios;
 - Built-in GCC, clangd, Runner, and GCC diagnostics;
 - BeCoder emphasizes self-contained, ready by default, strong isolation;
-- AI, Chat, Agent, MCP, Debug, SCM/Git UI, Remote, etc., are not BeCoder product capabilities;
+- OJ Connect, CPH, BeCoder NoteBook, and optional Beacon are part of the current desktop product;
 - Open VSX is the online extension source configured by the product;
-- The product currently does not provide online OJ, cloud compilation, or server-side products.
+- OJ Connect uses third-party judges and user-initiated submission. BeCoder does not operate its own judge or cloud compiler.
 
-Do not redefine these facts for marketing purposes.
+Check these materials against the current stable BeCoder Release and corresponding product documentation. The website feature baseline is BeCoder 2.3.0. Do not redefine these facts for marketing purposes.
 
 ### 1.2 Website Design
 
@@ -255,22 +255,21 @@ BeCoder's core selling points can revolve around:
 - Reduced configuration cost;
 - Clear tool responsibilities;
 - Isolation from the user's system environment;
-- Windows OI/ICPC usage scenarios.
+- Windows OI/ICPC usage scenarios;
+
+- OJ Connect and local CPH sample testing around the same source file;
+- BeCoder NoteBook and optional Beacon with a user-configured model service.
 
 However:
 
 **Do not write about unimplemented capabilities as if they were already implemented.**
 
-Especially do not promote:
+Capabilities outside the current product scope include:
 
-- AI;
-- Agent;
-- Chat;
-- MCP;
+- General-purpose Agents and MCP;
 - Debug;
 - Git GUI;
 - Remote Development;
-- Online OJ;
 - Cloud compilation;
 - Online collaboration;
 
