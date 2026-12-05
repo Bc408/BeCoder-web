@@ -1,6 +1,30 @@
 ---
 import { product } from '../content/product';
-import SectionIntro from './SectionIntro.astro';
 ---
 
-<section id="open-source" class="section section-line"><div class="page-shell split-section"><SectionIntro eyebrow="OPEN SOURCE" title="在开放中构建" description="BeCoder 以 GPL-3.0-or-later 开源。源码、Issues、Discussions 与最新 Release 都在 GitHub 上公开可见。" /><div class="open-source-card"><p>GPL-3.0-or-later</p><h3>Built in the open.</h3><a class="outline-link" href={product.repositoryUrl} target="_blank" rel="noreferrer">在 GitHub 查看 <span aria-hidden="true">↗</span></a></div></div></section>
+<section id="open-source" class="section project-section" aria-labelledby="project-title">
+  <div class="page-shell">
+    <h2 id="project-title">开源与扩展</h2>
+    <div class="project-details">
+      <div id="code-oss">
+        <h3>基于 Code - OSS</h3>
+        <p>BeCoder 沿用编辑器与 Workbench 基础，独立维护 Windows 竞赛工作流。主产品采用 GPL-3.0-or-later，第三方组件保留各自许可。</p>
+      </div>
+      <div id="extensions">
+        <h3>扩展</h3>
+        <p>可从 Open VSX 安装在线扩展，也支持从本地 VSIX 安装。</p>
+      </div>
+      <div id="helpers">
+        <h3>阅读与记录</h3>
+        <p>离线阅读 PDF，用 Markdown 和 Mermaid 整理题解，或通过 CodeSnap 分享代码截图。</p>
+      </div>
+    </div>
+
+    <ul class="project-links" role="list">
+      <li><a href={product.repositoryUrl}>GitHub 源码</a></li>
+      <li><a href={product.releaseHistoryUrl}>历史发行</a></li>
+      <li><a href={product.licenseUrl}>GPL-3.0-or-later</a></li>
+      <li><a href={product.thirdPartyLicensesUrl}>第三方许可</a></li>
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,16 @@
+---
+import ScreenshotFrame from './ScreenshotFrame.astro';
+import { screenshots, featureScreenshotSizes } from '../content/screenshots';
+---
+
+<section id="notebook" class="section" aria-labelledby="notebook-title">
+  <div class="page-shell feature-row">
+    <div class="section-intro">
+      <h2 id="notebook-title">BeCoder NoteBook</h2>
+      <p class="section-description">
+        在一份独立笔记里写下解题思路，放入可运行的 C/C++ 程序块，再把测试输入和实际输出留在代码旁边。复习时可以用原来的例子重跑一遍。
+      </p>
+    </div>
+    <ScreenshotFrame {...screenshots.notebook} imageSizes={featureScreenshotSizes} />
+  </div>
+</section>

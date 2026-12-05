@@ -1,0 +1,19 @@
+---
+import ScreenshotFrame from './ScreenshotFrame.astro';
+import { product } from '../content/product';
+import { screenshots, featureScreenshotSizes } from '../content/screenshots';
+---
+
+<section id="beacon" class="section section-surface" aria-labelledby="focus">
+  <div class="page-shell feature-row feature-row-reverse">
+    <div class="section-intro">
+      <h2 id="focus">Beacon</h2>
+      <p class="section-description">
+        卡在题目或代码上时，带着自己的尝试问 Beacon。可以请它解释输入输出、梳理边界条件，或一起分析当前程序。
+      </p>
+      <p class="feature-note">Beacon 是可选的学习助手，需要自行配置模型服务。编辑、编译、样例测试和 NoteBook 均可独立使用。</p>
+      <a class="text-link feature-guide" href={product.beaconGuideUrl}>查看 Beacon 使用说明 <span aria-hidden="true">↗</span></a>
+    </div>
+    <ScreenshotFrame {...screenshots.beacon} imageSizes={featureScreenshotSizes} />
+  </div>
+</section>

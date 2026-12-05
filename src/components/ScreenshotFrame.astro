@@ -2,58 +2,41 @@
 import { smallScreenshotMedia, smallScreenshotSizes } from '../content/screenshots';
 
 interface Props {
-  label: string;
-  title: string;
-  description: string;
-  imageSrc?: string;
-  imageAlt?: string;
-  imageWidth?: number;
-  imageHeight?: number;
-  imageWebpSrcset?: string;
-  imageSizes?: string;
-  mobileCrop?: { srcset: string; width: number; height: number };
-  priority?: 'primary' | 'secondary';
+  imageSrc: string;
+  imageAlt: string;
+  imageWidth: number;
+  imageHeight: number;
+  imageWebpSrcset: string;
+  imageSizes: string;
+  mobileCrop: { srcset: string; width: number; height: number };
+  caption?: string;
   loading?: 'eager' | 'lazy';
 }
 
 const {
-  label, title, description, imageSrc, imageAlt = '', imageWidth = 1902, imageHeight = 1386,
-  imageWebpSrcset, imageSizes, mobileCrop, priority = 'secondary', loading = 'lazy',
+  imageSrc, imageAlt, imageWidth, imageHeight, imageWebpSrcset, imageSizes, mobileCrop, caption, loading = 'lazy',
 } = Astro.props;
 ---
 
-<figure class:list={['screenshot-frame', priority === 'primary' && 'screenshot-frame-primary']}>
-  {imageSrc ? (
-    <picture>
-      {mobileCrop && (
-        <source
-          media={smallScreenshotMedia}
-          type="image/webp"
-          srcset={mobileCrop.srcset}
-          sizes={smallScreenshotSizes}
-          width={mobileCrop.width}
-          height={mobileCrop.height}
-        />
-      )}
-      {imageWebpSrcset && <source srcset={imageWebpSrcset} sizes={imageSizes} type="image/webp" />}
-      <img
-        src={imageSrc}
-        alt={imageAlt}
-        width={imageWidth}
-        height={imageHeight}
-        loading={loading}
-        decoding="async"
-      />
-    </picture>
-  ) : (
-    <div class="screenshot-placeholder">
-      <p>REAL BECODER SCREENSHOT</p>
-      <div>
-        <span>{label}</span>
-        <h3>{title}</h3>
-        <figcaption>{description}</figcaption>
-      </div>
-      <i aria-hidden="true"></i>
-    </div>
-  )}
+<figure class="screenshot-frame">
+  <picture>
+    <source
+      media={smallScreenshotMedia}
+      type="image/webp"
+      srcset={mobileCrop.srcset}
+      sizes={smallScreenshotSizes}
+      width={mobileCrop.width}
+      height={mobileCrop.height}
+    />
+    <source srcset={imageWebpSrcset} sizes={imageSizes} type="image/webp" />
+    <img
+      src={imageSrc}
+      alt={imageAlt}
+      width={imageWidth}
+      height={imageHeight}
+      loading={loading}
+      decoding="async"
+    />
+  </picture>
+  {caption && <figcaption>{caption}</figcaption>}
 </figure>

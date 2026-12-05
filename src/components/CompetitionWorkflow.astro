@@ -8,7 +8,7 @@ const imageSizes = '(max-width: 900px) calc(100vw - 66px), (max-width: 1240px) 6
 
 <section id="experience" class="section section-surface workflow" aria-labelledby="workflow-title">
   <div class="page-shell">
-    <div id="focus" class="section-intro workflow-intro">
+    <div class="section-intro workflow-intro">
       <h2 id="workflow-title">在同一份源码上做完一道题</h2>
       <p class="section-description">以洛谷 P1001 为例，从获取题面到查看评测，常用操作都能回到当前 C++ 文件。</p>
     </div>
@@ -21,9 +21,6 @@ const imageSizes = '(max-width: 900px) calc(100vw - 66px), (max-width: 1240px) 6
         </div>
         <ScreenshotFrame
           {...screenshots.problem}
-          label="获取题面"
-          title="洛谷 P1001 题面"
-          description="编辑器左侧是源码，右侧是题面。"
           imageSizes={imageSizes}
         />
       </li>
@@ -35,9 +32,6 @@ const imageSizes = '(max-width: 900px) calc(100vw - 66px), (max-width: 1240px) 6
         </div>
         <ScreenshotFrame
           {...screenshots.cph}
-          label="本地样例测试"
-          title="CPH 样例对比"
-          description="预期输出与实际输出并列显示。"
           imageSizes={imageSizes}
         />
       </li>
@@ -50,9 +44,6 @@ const imageSizes = '(max-width: 900px) calc(100vw - 66px), (max-width: 1240px) 6
         </div>
         <ScreenshotFrame
           {...screenshots.verdict}
-          label="线上评测"
-          title="P1001 线上评测结果"
-          description="同一道题的一次线上提交，显示 Accepted 和各测试点状态。"
           imageSizes={imageSizes}
         />
       </li>
