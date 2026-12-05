@@ -1,0 +1,61 @@
+---
+import ScreenshotFrame from './ScreenshotFrame.astro';
+import { product } from '../content/product';
+import { screenshots } from '../content/screenshots';
+
+const imageSizes = '(max-width: 900px) calc(100vw - 66px), (max-width: 1240px) 68vw, 810px';
+---
+
+<section id="experience" class="section section-surface workflow" aria-labelledby="workflow-title">
+  <div class="page-shell">
+    <div id="focus" class="section-intro workflow-intro">
+      <h2 id="workflow-title">在同一份源码上做完一道题</h2>
+      <p class="section-description">以洛谷 P1001 为例，从获取题面到查看评测，常用操作都能回到当前 C++ 文件。</p>
+    </div>
+
+    <ol class="workflow-steps" role="list">
+      <li class="workflow-step">
+        <div class="workflow-copy">
+          <h3>获取题面，打开源码</h3>
+          <p>从内置浏览器获取题目。OJ Connect 把题面放在源码旁边，创建或复用对应文件，已有代码接着写。</p>
+        </div>
+        <ScreenshotFrame
+          {...screenshots.problem}
+          label="获取题面"
+          title="洛谷 P1001 题面"
+          description="编辑器左侧是源码，右侧是题面。"
+          imageSizes={imageSizes}
+        />
+      </li>
+
+      <li class="workflow-step">
+        <div class="workflow-copy">
+          <h3>导入样例并在本地测试</h3>
+          <p>把题面样例显式导入 CPH。运行关联的源码，直接对照输入、预期输出和实际输出，也可以加入自己的用例。</p>
+        </div>
+        <ScreenshotFrame
+          {...screenshots.cph}
+          label="本地样例测试"
+          title="CPH 样例对比"
+          description="预期输出与实际输出并列显示。"
+          imageSizes={imageSizes}
+        />
+      </li>
+
+      <li class="workflow-step">
+        <div class="workflow-copy">
+          <h3>提交并查看线上评测</h3>
+          <p>在相应 OJ 官网登录，选择本站编译器并主动提交。回到 BeCoder 查看这次评测的状态和测试点。</p>
+          <a class="text-link workflow-link" href={product.ojConnectGuideUrl}>查看支持的题型与站点 <span aria-hidden="true">↗</span></a>
+        </div>
+        <ScreenshotFrame
+          {...screenshots.verdict}
+          label="线上评测"
+          title="P1001 线上评测结果"
+          description="同一道题的一次线上提交，显示 Accepted 和各测试点状态。"
+          imageSizes={imageSizes}
+        />
+      </li>
+    </ol>
+  </div>
+</section>
