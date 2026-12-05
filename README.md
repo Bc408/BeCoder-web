@@ -63,7 +63,7 @@ public/
 .github/workflows/ GitHub Pages 构建与部署工作流
 ```
 
-下载、仓库与 Release 地址统一维护在 `src/content/product.ts`。下载按钮先查询 BeCoder-IDE 的最新 GitHub Release，并在请求失败时回退到该仓库的 `releases/latest` 页面；网站源码中不写死版本号或安装包文件名。
+下载、仓库与 Release 地址统一维护在 `src/content/product.ts`。下载按钮查询 BeCoder-IDE 的最新稳定 Release 并匹配唯一的 Windows x64 Setup。请求失败、超时或未匹配时打开仓库的 `releases/latest` 页面。指南链接随首页产品基线更新。
 
 新首页素材来源为 [BeCoder v2.3.0 的中文 README 截图](https://github.com/Bc408/BeCoder-IDE/tree/v2.3.0/resources/readme/zh-cn)。其中 `get-problem.png` 与 `cph.png` 展示洛谷 P1001 与同一份 `p1001.cpp`，另有 `run.png`、`notebook.png` 和 `beacon.png` 可用于后续区段。洛谷 P1001 线上评测截图由项目负责人提供，展示 BeCoder 2.3.0 中独立的一次实际提交，与题面及 CPH 图为同一道题。涉及产品能力的文案修改前请核对根目录产品资料。
 

@@ -40,30 +40,35 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
   <body>
     <slot />
     <script>
+      import { selectSetupAsset } from '../download/select-setup-asset';
+
+      const downloadTimeoutMs = 4_000;
       const latestDownloadButtons = document.querySelectorAll<HTMLAnchorElement>('[data-latest-download]');
 
       latestDownloadButtons.forEach((button) => {
         button.addEventListener('click', async (event) => {
-          event.preventDefault();
+          if (event.defaultPrevented || event.button !== 0 || event.metaKey ||
+              event.ctrlKey || event.shiftKey || event.altKey) return;
 
+          const api = button.dataset.releaseApi;
+          if (!api) return;
+
+          event.preventDefault();
           if (button.getAttribute('aria-busy') === 'true') return;
 
+          let destination = button.href;
           button.setAttribute('aria-busy', 'true');
           try {
-            const response = await fetch(button.dataset.releaseApi ?? '');
-            if (!response.ok) throw new Error('Unable to fetch the latest release.');
-
-            const release = (await response.json()) as {
-              assets?: Array<{ name: string; browser_download_url: string }>;
-            };
-            const installer = release.assets?.find((asset) => /\.exe$/i.test(asset.name));
-
-            window.location.assign(installer?.browser_download_url ?? button.href);
+            const response = await fetch(api, { signal: AbortSignal.timeout(downloadTimeoutMs) });
+            if (response.ok) {
+              destination = selectSetupAsset(await response.json()) ?? destination;
+            }
           } catch {
-            window.location.assign(button.href);
+            // The ordinary Release link remains available if the lookup fails.
           } finally {
             button.removeAttribute('aria-busy');
           }
+          window.location.assign(destination);
         });
       });
 
